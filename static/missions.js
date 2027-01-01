@@ -175,6 +175,7 @@ function showMission(missionID) {
     }
 
     activeMission = Number(missionID);
+    saveCampaign();
 
     let hud = document.getElementById("missionHUD");
 
