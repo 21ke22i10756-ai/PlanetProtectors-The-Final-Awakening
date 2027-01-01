@@ -1042,5 +1042,9 @@ camera.rotation.z = 0;
         renderer.render(scene, camera);
     }
 
-    animate();
-    };
+animate();
+    
+if (typeof window.loadMission === "function") {
+    window.loadMission();
+}
+};
