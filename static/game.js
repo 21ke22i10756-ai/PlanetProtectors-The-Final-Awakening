@@ -20,14 +20,8 @@ function showInstructions() {
         startActualGame();
     }, 10000);
 }
-
 function startActualGame() {
     document.getElementById("game-container").style.display = "block";
 
     window.start3DWorld();
-
-    // Show mission HUD when the character enters the game
-    setTimeout(function() {
-        window.loadMission();
-    }, 8000);
 }
