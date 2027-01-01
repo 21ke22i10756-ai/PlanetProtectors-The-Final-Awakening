@@ -28,6 +28,6 @@ function startActualGame() {
 
     // Show mission HUD when the character enters the game
     setTimeout(function() {
-    window.loadMission();
-}, 8000);
+        window.loadMission();
+    }, 8000);
 }
