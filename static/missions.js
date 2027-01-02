@@ -294,7 +294,7 @@ function resetMissionHUDTimer() {
 
     window.missionHUDTimer = setTimeout(() => {
         hud.style.display = "none";
-    }, 30000);
+    }, 20000);
 }
 
 document.addEventListener("keydown", function(event) {
