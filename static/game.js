@@ -4,7 +4,7 @@ function startGame() {
     const welcome = document.getElementById("welcomeMessage");
     welcome.textContent = "WELCOME TO PLANET PROTECTORS!";
     welcome.style.display = "block";
-
+    document.querySelector(".game-screen > img").style.display = "block";
     setTimeout(function() {
         welcome.style.display = "none";
         showInstructions();
