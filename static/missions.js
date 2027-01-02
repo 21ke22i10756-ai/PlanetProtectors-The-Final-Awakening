@@ -185,7 +185,7 @@ function showMission(missionID) {
 
         Object.assign(hud.style, {
             position: "absolute",
-            top: "20px",
+            top: "65px",
             left: "20px",
             padding: "20px",
             background: "rgba(0,0,0,0.88)",
@@ -240,29 +240,39 @@ function showMission(missionID) {
 
     let missionHint = document.getElementById("missionHint");
 
-    if (!missionHint) {
-        missionHint = document.createElement("div");
-        missionHint.id = "missionHint";
-        missionHint.textContent = "MISSION INSTRUCTIONS (M)";
+if (!missionHint) {
+    missionHint = document.createElement("button");
+    missionHint.id = "missionHint";
+    missionHint.textContent = "SHOW MISSION (M)";
 
-        Object.assign(missionHint.style, {
-            position: "absolute",
-            top: "20px",
-            right: "200px",
-            padding: "12px 18px",
-            background: "rgba(0,0,0,0.8)",
-            color: "white",
-            fontFamily: "Arial, sans-serif",
-            fontWeight: "bold",
-            border: "2px solid #00ff88",
-            borderRadius: "10px",
-            zIndex: "1000"
-        });
+    Object.assign(missionHint.style, {
+        position: "absolute",
+        top: "15px",
+        left: "20px",
+        padding: "12px 18px",
+        background: "#087a48",
+        color: "white",
+        fontFamily: "Arial, sans-serif",
+        fontWeight: "bold",
+        border: "2px solid #00ff88",
+        borderRadius: "10px",
+        cursor: "pointer",
+        zIndex: "1001"
+    });
 
-        if (gameContainer) {
-            gameContainer.appendChild(missionHint);
-        }
+    if (gameContainer) {
+        gameContainer.appendChild(missionHint);
     }
+
+    missionHint.addEventListener("click", function() {
+        const hud = document.getElementById("missionHUD");
+
+        if (hud) {
+            hud.style.display = "block";
+            resetMissionHUDTimer();
+        }
+    });
+}
 }
 
 function escapeMissionHTML(value) {
@@ -284,7 +294,7 @@ function resetMissionHUDTimer() {
 
     window.missionHUDTimer = setTimeout(() => {
         hud.style.display = "none";
-    }, 20000);
+    }, 30000);
 }
 
 document.addEventListener("keydown", function(event) {
