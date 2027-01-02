@@ -749,8 +749,22 @@ container.appendChild(miningName);
     });
 
 
-    // ===== CRISIS ARROW: guides the Planet Protector to the polluted factory =====
-    const crisisTarget = new THREE.Vector3(-40, 0, 40);
+    // ===== CRISIS ARROW: each campaign mission has its own destination =====
+    const crisisTargets = {
+        1: new THREE.Vector3(-40, 0, 40),  // Polluted factory
+        2: new THREE.Vector3(-20, 0, 0),   // Forest biome
+        3: new THREE.Vector3(24, 0, -32),  // Ocean water area
+        4: new THREE.Vector3(52, 0, 35)    // Desert / mountain restoration area
+    };
+
+    const crisisDescriptions = [
+        "Factory smoke and waste are damaging the environment.",
+        "The forest ecosystem is under threat. Protect this endangered habitat.",
+        "The ocean is suffering from pollution. Help protect this aquatic ecosystem.",
+        "The land needs restoration. Complete the final mission to help Earth recover."
+    ];
+
+    let crisisTarget = crisisTargets[1];
     let crisisArrowActive = true;
     let crisisReached = false;
     let crisisInspected = false;
@@ -808,6 +822,11 @@ container.appendChild(miningName);
         document.getElementById("campaignRestartButton").addEventListener("click", () => {
             ending.remove();
             campaignMissionIndex = 1;
+            crisisTarget = crisisTargets[1];
+            const firstPanelText = document.getElementById("crisisPanelText");
+            if (firstPanelText) {
+                firstPanelText.textContent = crisisDescriptions[0];
+            }
             if (typeof window.resetMissionDisplay === "function") {
                 window.resetMissionDisplay();
             }
@@ -852,24 +871,40 @@ container.appendChild(miningName);
             return;
         }
 
-      setTimeout(() => {
+     setTimeout(() => {
 
-    // Hide the previous mission completion message first
+    // Hide the previous completion popup
     crisisMessage.style.display = "none";
 
-  crisisReached = false;
-crisisInspected = false;
+    // Reset the crisis state
+    crisisReached = false;
+    crisisInspected = false;
 
-crisisArrowActive = true;
-crisisArrow3D.visible = true;
-crisisArrowHUD.style.display = "block";
+    // Hide the previous mission HUD
+    const oldMissionHUD = document.getElementById("missionHUD");
 
-    // Show the next mission
+    if (oldMissionHUD) {
+        oldMissionHUD.style.display = "none";
+    }
+
+    // Point the arrow to this mission's own destination.
+    crisisTarget = crisisTargets[campaignMissionIndex];
+    crisisArrowActive = true;
+    crisisArrow3D.visible = true;
+    crisisArrowHUD.style.display = "block";
+
+    const nextPanelText = document.getElementById("crisisPanelText");
+    if (nextPanelText) {
+        nextPanelText.textContent = crisisDescriptions[campaignMissionIndex - 1];
+    }
+
+    // Load the next mission
     if (window.showMission) {
         window.showMission(campaignMissionIndex);
     }
 
-}, 3500);
+        }, 3500);
+    }
 
     // 3D arrow floats above the player and points toward the active crisis.
     const crisisArrow3D = new THREE.Group();
@@ -928,14 +963,18 @@ crisisArrowHUD.style.display = "block";
         document.getElementById("crisisArrowSymbol").style.transform =
             `rotate(${relativeAngle * 180 / Math.PI}deg)`;
         document.getElementById("crisisArrowText").textContent =
-            `CRISIS SITE • ${Math.round(distance)} m`;
+            `${campaignMissionNames[campaignMissionIndex - 1]} • ${Math.round(distance)} m`;
         if (distance < 5) {
             crisisReached = true;
             crisisArrowHUD.style.display = "none";
             crisisArrow3D.visible = false;
             crisisMessage.style.display = "block";
             const title = document.getElementById("crisisPanelTitle");
+            const panelText = document.getElementById("crisisPanelText");
             if (title) title.textContent = "CRISIS REACHED!";
+            if (panelText) {
+                panelText.textContent = crisisDescriptions[campaignMissionIndex - 1];
+            }
         }
     }
 
