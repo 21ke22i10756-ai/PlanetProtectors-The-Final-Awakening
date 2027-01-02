@@ -1,6 +1,5 @@
 function startGame() {
     document.getElementById("startButton").style.display = "none";
-    document.querySelector(".game-screen > img").style.display = "none";
 
     const welcome = document.getElementById("welcomeMessage");
     welcome.textContent = "WELCOME TO PLANET PROTECTORS!";
