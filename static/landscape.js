@@ -852,15 +852,24 @@ container.appendChild(miningName);
             return;
         }
 
-        setTimeout(() => {
-            crisisReached = false;
-            crisisInspected = false;
-            crisisMessage.style.display = "none";
-            crisisArrowActive = true;
-            crisisArrow3D.visible = true;
-            if (window.showMission) window.showMission(campaignMissionIndex);
-        }, 3500);
+      setTimeout(() => {
+
+    // Hide the previous mission completion message first
+    crisisMessage.style.display = "none";
+
+    // Prepare the next mission
+    crisisReached = false;
+    crisisInspected = false;
+
+    crisisArrowActive = true;
+    crisisArrow3D.visible = true;
+
+    // Show the next mission
+    if (window.showMission) {
+        window.showMission(campaignMissionIndex);
     }
+
+}, 3500);
 
     // 3D arrow floats above the player and points toward the active crisis.
     const crisisArrow3D = new THREE.Group();
