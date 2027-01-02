@@ -857,12 +857,12 @@ container.appendChild(miningName);
     // Hide the previous mission completion message first
     crisisMessage.style.display = "none";
 
-    // Prepare the next mission
-    crisisReached = false;
-    crisisInspected = false;
+  crisisReached = false;
+crisisInspected = false;
 
-    crisisArrowActive = true;
-    crisisArrow3D.visible = true;
+crisisArrowActive = true;
+crisisArrow3D.visible = true;
+crisisArrowHUD.style.display = "block";
 
     // Show the next mission
     if (window.showMission) {
